@@ -35,9 +35,6 @@ public class KafkaConsumerConfig {
         // PaymentCompletedEvent 타입을 역직렬화하기 위한 JsonDeserializer 생성
         JsonDeserializer<PaymentCompletedEvent> deserializer = new JsonDeserializer<>(PaymentCompletedEvent.class);
 
-        // 역직렬화를 허용할 패키지 지정 (보안 및 타입 안전성)
-        deserializer.addTrustedPackages("org.example.kafkaredisspring.domain.payment.model.kafka");
-
         return new DefaultKafkaConsumerFactory<>(
             props,
             new StringDeserializer(),
